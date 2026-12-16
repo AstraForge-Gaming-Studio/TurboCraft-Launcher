@@ -1,4 +1,4 @@
-## TurboCraft Launcher V1.6 (pre-release)
+## TurboCraft Launcher V1.7 (pre-release)
 
 ### In-game typing works again (server address, chat, signs, anvil…)
 
