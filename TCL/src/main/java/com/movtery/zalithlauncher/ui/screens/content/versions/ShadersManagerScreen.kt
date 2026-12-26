@@ -85,6 +85,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.coroutine.TaskSystem
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.installed.VersionFolders
@@ -149,9 +150,9 @@ private class ShadersManageViewModel(
         private set
     var filteredShaders by mutableStateOf<List<RemoteShaderPack>?>(null)
         private set
-    var sortByEnum by mutableStateOf(SortByEnum.FileName)
+    var sortByEnum by mutableStateOf(AllSettings.shadersSortBy.getValue())
         private set
-    var isAscending by mutableStateOf(true)
+    var isAscending by mutableStateOf(AllSettings.shadersSortAscending.getValue())
         private set
 
     var shadersState by mutableStateOf<LoadingState>(LoadingState.None)
@@ -304,11 +305,13 @@ private class ShadersManageViewModel(
 
     fun updateSortBy(sortByEnum: SortByEnum) {
         this.sortByEnum = sortByEnum
+        AllSettings.shadersSortBy.save(sortByEnum)
         filterShaders()
     }
 
     fun updateSortOrder() {
         this.isAscending = !this.isAscending
+        AllSettings.shadersSortAscending.save(this.isAscending)
         filterShaders()
     }
 

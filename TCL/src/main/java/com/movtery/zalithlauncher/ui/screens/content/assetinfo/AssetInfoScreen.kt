@@ -32,6 +32,7 @@ import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDe
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.movtery.zalithlauncher.game.download.assets.DependencyRequest
 import com.movtery.zalithlauncher.game.download.assets.downloadDependenciesForVersions
 import com.movtery.zalithlauncher.game.download.assets.downloadSingleForVersions
 import com.movtery.zalithlauncher.ui.screens.NestedNavDisplay
@@ -85,6 +86,31 @@ fun AssetInfoScreen(
                     NormalNavKey.DownloadAssets(dep.platform, projectId, classes)
                 )
             }
+        },
+        onInstallWithDependencies = { version, dependencies, gameVersions, classes ->
+            downloadSingleForVersions(
+                version = version,
+                versions = gameVersions,
+                folder = classes.versionFolder.folderName,
+                submitError = submitError
+            )
+
+            // Keep each dependency's own project metadata: its resource class and title may
+            // differ from the asset being installed. The recursive resolver handles the rest.
+            val requests = dependencies.map { (dependency, project) ->
+                DependencyRequest(
+                    platform = dependency.platform,
+                    projectId = project.platformId(),
+                    versionId = dependency.versionId,
+                    classes = project.platformClasses(classes),
+                    projectTitle = project.platformTitle()
+                )
+            }
+            downloadDependenciesForVersions(
+                requests = requests,
+                versions = gameVersions,
+                submitError = submitError
+            )
         }
     )
 

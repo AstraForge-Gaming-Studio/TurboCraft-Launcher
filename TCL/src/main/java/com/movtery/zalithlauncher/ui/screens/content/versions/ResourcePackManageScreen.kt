@@ -86,6 +86,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.coroutine.TaskSystem
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.installed.VersionFolders
@@ -153,9 +154,9 @@ private class ResourcePackManageViewModel(
         private set
     var filteredPacks by mutableStateOf<List<RemoteResourcePack>?>(null)
         private set
-    var sortByEnum by mutableStateOf(SortByEnum.Name)
+    var sortByEnum by mutableStateOf(AllSettings.resourcePackSortBy.getValue())
         private set
-    var isAscending by mutableStateOf(true)
+    var isAscending by mutableStateOf(AllSettings.resourcePackSortAscending.getValue())
         private set
 
     var packState by mutableStateOf<LoadingState>(LoadingState.None)
@@ -296,11 +297,13 @@ private class ResourcePackManageViewModel(
 
     fun updateSortBy(sortByEnum: SortByEnum) {
         this.sortByEnum = sortByEnum
+        AllSettings.resourcePackSortBy.save(sortByEnum)
         filterPacks()
     }
 
     fun updateSortOrder() {
         this.isAscending = !this.isAscending
+        AllSettings.resourcePackSortAscending.save(this.isAscending)
         filterPacks()
     }
 

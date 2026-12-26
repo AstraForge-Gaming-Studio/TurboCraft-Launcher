@@ -84,6 +84,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.context.COPY_LABEL_SAVE_SEED
 import com.movtery.zalithlauncher.coroutine.TaskSystem
 import com.movtery.zalithlauncher.game.version.installed.Version
@@ -148,9 +149,9 @@ private class SavesManageViewModel(
         private set
     var filteredSaves by mutableStateOf<List<SaveData>?>(null)
         private set
-    var sortByEnum by mutableStateOf(SortByEnum.Name)
+    var sortByEnum by mutableStateOf(AllSettings.savesSortBy.getValue())
         private set
-    var isAscending by mutableStateOf(true)
+    var isAscending by mutableStateOf(AllSettings.savesSortAscending.getValue())
         private set
 
     var savesState by mutableStateOf<LoadingState>(LoadingState.Loading)
@@ -201,11 +202,13 @@ private class SavesManageViewModel(
 
     fun updateSortBy(sortByEnum: SortByEnum) {
         this.sortByEnum = sortByEnum
+        AllSettings.savesSortBy.save(sortByEnum)
         filterSaves()
     }
 
     fun updateSortOrder() {
         this.isAscending = !this.isAscending
+        AllSettings.savesSortAscending.save(this.isAscending)
         filterSaves()
     }
 

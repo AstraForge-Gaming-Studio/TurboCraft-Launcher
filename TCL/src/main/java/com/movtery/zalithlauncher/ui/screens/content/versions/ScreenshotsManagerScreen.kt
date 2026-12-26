@@ -94,6 +94,7 @@ import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
 import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.installed.VersionFolders
 import com.movtery.zalithlauncher.ui.androidText
@@ -167,9 +168,9 @@ class ScreenshotsManageViewModel @Inject constructor(
         private set
     var filteredScreenshots by mutableStateOf<List<ScreenshotInfo>?>(null)
         private set
-    var sortByEnum by mutableStateOf(SortByEnum.Name)
+    var sortByEnum by mutableStateOf(AllSettings.screenshotsSortBy.getValue())
         private set
-    var isAscending by mutableStateOf(false)
+    var isAscending by mutableStateOf(AllSettings.screenshotsSortAscending.getValue())
         private set
     var listState by mutableStateOf<LoadingState>(LoadingState.None)
         private set
@@ -370,11 +371,13 @@ class ScreenshotsManageViewModel @Inject constructor(
 
     fun updateSortBy(sortByEnum: SortByEnum) {
         this.sortByEnum = sortByEnum
+        AllSettings.screenshotsSortBy.save(sortByEnum)
         applyFilterAndSort()
     }
 
     fun updateSortOrder() {
         this.isAscending = !this.isAscending
+        AllSettings.screenshotsSortAscending.save(this.isAscending)
         applyFilterAndSort()
     }
 

@@ -132,7 +132,7 @@ fun DownloadModScreen(
 
             downloadDependenciesBatch(
                 context = context,
-                deps = deps,
+                deps = deps.map { it.first },
                 gameVersions = gameVersions,
                 folder = classes.versionFolder.folderName,
                 submitError = submitError,

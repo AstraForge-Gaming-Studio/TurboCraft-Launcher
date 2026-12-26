@@ -100,6 +100,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.coroutine.TaskSystem
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import com.movtery.zalithlauncher.game.download.assets.platform.Platform
@@ -185,9 +186,9 @@ private class ModsManageViewModel(
         private set
     var stateFilter by mutableStateOf(ModStateFilter.All)
         private set
-    var sortByEnum by mutableStateOf(SortByEnum.FileName)
+    var sortByEnum by mutableStateOf(AllSettings.modsSortBy.getValue())
         private set
-    var isAscending by mutableStateOf(true)
+    var isAscending by mutableStateOf(AllSettings.modsSortAscending.getValue())
         private set
 
     var allMods by mutableStateOf<List<RemoteMod>>(emptyList())
@@ -311,11 +312,13 @@ private class ModsManageViewModel(
 
     fun updateSortBy(sortByEnum: SortByEnum, context: Context? = null) {
         this.sortByEnum = sortByEnum
+        AllSettings.modsSortBy.save(sortByEnum)
         filterMods(context)
     }
 
     fun updateSortOrder(context: Context? = null) {
         this.isAscending = !this.isAscending
+        AllSettings.modsSortAscending.save(this.isAscending)
         filterMods(context)
     }
 

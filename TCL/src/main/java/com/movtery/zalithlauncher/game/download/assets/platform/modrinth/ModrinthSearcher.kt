@@ -30,6 +30,8 @@ import io.ktor.client.plugins.ClientRequestException
 import io.ktor.http.Parameters
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonPrimitive
 import java.io.File
 
 class ModrinthSearcher(
@@ -88,8 +90,25 @@ class ModrinthSearcher(
         projectID: String,
         pageCallback: (chunk: Int, page: Int) -> Unit
     ): List<ModrinthVersion> {
-        return getVersionsChunk(
-            projectID = projectID
+        return getProjectVersions(projectID = projectID)
+    }
+
+    /** Retrieve versions with Modrinth's loader, game-version and changelog filters. */
+    suspend fun getProjectVersions(
+        projectID: String,
+        loaders: List<String>? = null,
+        gameVersions: List<String>? = null,
+        featured: Boolean? = null,
+        includeChangelog: Boolean = false
+    ): List<ModrinthVersion> {
+        return httpGetJson(
+            url = "$api/project/$projectID/version",
+            parameters = modrinthVersionsParameters(
+                loaders = loaders,
+                gameVersions = gameVersions,
+                featured = featured,
+                includeChangelog = includeChangelog
+            )
         )
     }
 
@@ -131,6 +150,23 @@ class ModrinthSearcher(
             body = ModrinthVersionFilesRequest(hashes = sha1List)
         )
     }
+}
+
+/** Build the query string using Modrinth's JSON-array list encoding. */
+internal fun modrinthVersionsParameters(
+    loaders: List<String>? = null,
+    gameVersions: List<String>? = null,
+    featured: Boolean? = null,
+    includeChangelog: Boolean = false
+): Parameters = Parameters.build {
+    loaders?.takeIf { it.isNotEmpty() }?.let { values ->
+        append("loaders", JsonArray(values.map(::JsonPrimitive)).toString())
+    }
+    gameVersions?.takeIf { it.isNotEmpty() }?.let { values ->
+        append("game_versions", JsonArray(values.map(::JsonPrimitive)).toString())
+    }
+    featured?.let { append("featured", it.toString()) }
+    append("include_changelog", includeChangelog.toString())
 }
 
 /**

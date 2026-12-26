@@ -836,4 +836,35 @@ object AllSettings : SettingsRegistry() {
      */
     val showSnapshotVersions = boolSetting("showSnapshotVersions", false)
 
+    // Local content manager sorting (persisted per content type).
+    /**
+     * 模组管理默认排序方式
+     */
+    val modsSortBy = enumSetting("modsSortBy", com.movtery.zalithlauncher.ui.screens.content.elements.SortByEnum.FileName)
+    val modsSortAscending = boolSetting("modsSortAscending", true)
+
+    /**
+     * 资源包管理默认排序方式
+     */
+    val resourcePackSortBy = enumSetting("resourcePackSortBy", com.movtery.zalithlauncher.ui.screens.content.elements.SortByEnum.Name)
+    val resourcePackSortAscending = boolSetting("resourcePackSortAscending", true)
+
+    /**
+     * 存档管理默认排序方式
+     */
+    val savesSortBy = enumSetting("savesSortBy", com.movtery.zalithlauncher.ui.screens.content.elements.SortByEnum.Name)
+    val savesSortAscending = boolSetting("savesSortAscending", true)
+
+    /**
+     * 截图管理默认排序方式
+     */
+    val screenshotsSortBy = enumSetting("screenshotsSortBy", com.movtery.zalithlauncher.ui.screens.content.elements.SortByEnum.Name)
+    val screenshotsSortAscending = boolSetting("screenshotsSortAscending", false)
+
+    /**
+     * 光影管理默认排序方式
+     */
+    val shadersSortBy = enumSetting("shadersSortBy", com.movtery.zalithlauncher.ui.screens.content.elements.SortByEnum.FileName)
+    val shadersSortAscending = boolSetting("shadersSortAscending", true)
+
 }

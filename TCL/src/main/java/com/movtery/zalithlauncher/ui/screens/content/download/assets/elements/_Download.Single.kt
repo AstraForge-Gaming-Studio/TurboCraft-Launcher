@@ -108,7 +108,7 @@ sealed interface DownloadSingleOperation {
         val classes: PlatformClasses,
         val version: PlatformVersion,
         val versions: List<Version>,
-        val dependencies: List<PlatformVersion.PlatformDependency>
+        val dependencies: List<Pair<PlatformVersion.PlatformDependency, PlatformProject>>
     ) : DownloadSingleOperation
 }
 
@@ -119,7 +119,7 @@ fun DownloadSingleOperation(
     doInstall: (PlatformClasses, PlatformVersion, List<Version>) -> Unit,
     onDependencyClicked: (PlatformVersion.PlatformDependency, PlatformClasses) -> Unit = { _, _ -> },
     onDownloadAllDependencies: (List<PlatformVersion.PlatformDependency>, List<Version>, PlatformClasses) -> Unit = { _, _, _ -> },
-    onInstallWithDependencies: suspend (PlatformVersion, List<PlatformVersion.PlatformDependency>, List<Version>, PlatformClasses) -> Unit = { _, _, _, _ -> }
+    onInstallWithDependencies: suspend (PlatformVersion, List<Pair<PlatformVersion.PlatformDependency, PlatformProject>>, List<Version>, PlatformClasses) -> Unit = { _, _, _, _ -> }
 ) {
     when (operation) {
         DownloadSingleOperation.None -> {}
@@ -217,7 +217,7 @@ private fun DownloadDialog(
     onInstall: (List<Version>) -> Unit,
     onDependencyClicked: (PlatformVersion.PlatformDependency, PlatformClasses) -> Unit,
     onDownloadAllDependencies: (List<PlatformVersion.PlatformDependency>, List<Version>, PlatformClasses) -> Unit = { _, _, _ -> },
-    onInstallWithDependencies: (List<PlatformVersion.PlatformDependency>, List<Version>, PlatformClasses) -> Unit = { _, _, _ -> }
+    onInstallWithDependencies: (List<Pair<PlatformVersion.PlatformDependency, PlatformProject>>, List<Version>, PlatformClasses) -> Unit = { _, _, _ -> }
 ) {
     val versions by rememberValidVersions()
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
@@ -364,7 +364,7 @@ private fun DownloadDialog(
                                     onClick = {
                                         if (selectedVersions.isNotEmpty()) {
                                             onInstallWithDependencies(
-                                                dependencies.map { it.first },
+                                                dependencies,
                                                 selectedVersions.toList(),
                                                 classes
                                             )

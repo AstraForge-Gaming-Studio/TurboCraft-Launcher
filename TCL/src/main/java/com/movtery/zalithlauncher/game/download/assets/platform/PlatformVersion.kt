@@ -32,6 +32,13 @@ interface PlatformVersion {
     suspend fun initFile(currentProjectId: String): Boolean
 
     /**
+     * Strict initialization for callers that must distinguish an unavailable file from a
+     * network or serialization failure. Platform implementations may override this while
+     * ordinary downloads retain [initFile]'s forgiving behavior.
+     */
+    suspend fun initFileStrict(currentProjectId: String): Boolean = initFile(currentProjectId)
+
+    /**
      * 所属平台
      */
     fun platform(): Platform
@@ -65,6 +72,9 @@ interface PlatformVersion {
      * 该版本在平台上标注的支持的加载器列表
      */
     fun platformLoaders(): List<PlatformDisplayLabel>
+
+    /** Loader metadata used by strict compatibility checks. */
+    fun platformLoadersStrict(): List<PlatformDisplayLabel> = platformLoaders()
 
     /**
      * 该版本在平台上的发布类型
